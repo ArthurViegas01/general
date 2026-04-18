@@ -66,9 +66,9 @@
             </p>
           </div>
 
-          <!-- Toggle: primeiro arremesso -->
+          <!-- Toggle: primeiro arremesso (apenas categorias especiais) -->
           <button
-            v-if="rawPoints > 0"
+            v-if="rawPoints > 0 && category.type === 'spe'"
             class="first-throw-toggle"
             :class="{ active: isFirstThrow }"
             @click="isFirstThrow = !isFirstThrow"
@@ -81,7 +81,7 @@
           </button>
 
           <!-- Resumo final -->
-          <div v-if="rawPoints > 0" class="score-summary">
+          <div v-if="rawPoints > 0 && (category.type === 'spe' || diceCount > 0)" class="score-summary">
             <span class="summary-label">Pontuação final:</span>
             <span class="summary-pts" :class="{ gold: isFirstThrow }">
               {{ isFirstThrow ? '⭐ ' : '' }}{{ finalPoints }} pts
@@ -154,7 +154,8 @@ const catIcon = computed(() => {
 function handleConfirm() {
   emit('score', {
     rawPoints:    rawPoints.value,
-    isFirstThrow: isFirstThrow.value,
+    // Dobro só vale para categorias especiais
+    isFirstThrow: props.category.type === 'spe' && isFirstThrow.value,
   })
 }
 </script>

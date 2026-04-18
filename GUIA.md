@@ -132,8 +132,7 @@ O jogador joga os dados físicos e o app registra o resultado. `GameView` abre o
 | Categoria           | Pontuação                          |
 |---------------------|------------------------------------|
 | Uns a Seis          | Soma dos dados com o valor indicado |
-| Sequência Baixa     | 1-2-3-4-5 → 20 pts                 |
-| Sequência Alta      | 2-3-4-5-6 → 20 pts                 |
+| Sequência     | 1-2-3-4-5 → 20 pts                       |
 | Full House          | Trio + Par → 40 pts                |
 | Quadra              | 4 dados iguais → 50 pts            |
 | General             | 5 dados iguais → 60 pts            |

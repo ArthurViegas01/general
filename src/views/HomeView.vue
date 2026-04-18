@@ -9,11 +9,11 @@
     <section class="rules" aria-label="Como jogar">
       <h2 class="rules-title">Como jogar</h2>
       <ul class="rules-list">
-        <li><strong>11 rodadas</strong> — cada jogador tem <strong>3 arremessos</strong> por turno.</li>
-        <li>Toque nos dados para <strong>segurá-los</strong> entre os arremessos.</li>
-        <li>Acerte uma categoria no <strong>1º arremesso → pontos em dobro!</strong></li>
+        <li><strong>10 rodadas</strong> — os dados são jogados na vida real.</li>
+        <li>Selecione a <strong>categoria que caiu</strong> nos dados para registrar os pontos.</li>
+        <li>Acertou uma especial no <strong>1º arremesso? Pontos em dobro!</strong></li>
         <li>Não conseguiu combinar nada? Marque <strong>✕</strong> em uma categoria.</li>
-        <li>Vence quem tiver <strong>mais pontos</strong> ao final das 11 rodadas.</li>
+        <li>Vence quem tiver <strong>mais pontos</strong> ao final das 10 rodadas.</li>
       </ul>
     </section>
 
@@ -27,6 +27,8 @@
       >
         ▶ Continuar partida salva
       </button>
+
+      <p class="byline">por Arthur Viegas</p>
     </footer>
   </main>
 </template>
@@ -142,5 +144,13 @@ h1 {
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+
+.byline {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  opacity: 0.5;
+  margin-top: 4px;
 }
 </style>
