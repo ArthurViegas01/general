@@ -77,5 +77,4 @@ function handleClick() {
 }
 .badge--green { background: #3ec97a26; color: var(--color-green); }
 .badge--gold  { background: #f5c51826; color: var(--color-gold); }
-.badge--cross { background: #e8445a1e; color: var(--color-accent); }
-</style>
+.badge--cross { background: #e8445a1e; color: var(--colo
