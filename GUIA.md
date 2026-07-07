@@ -145,6 +145,20 @@ O jogo dura **11 rodadas**. Vence quem tiver o maior total.
 
 ---
 
+## Segurança
+
+O app é 100% client-side, sem backend e sem nenhuma chamada de rede em runtime, então a superfície de ataque é mínima. Os controles abaixo cobrem o que resta (estado persistido, headers e cadeia de dependências).
+
+**Validação do estado persistido.** `loadFromStorage` valida o shape do que vem do `localStorage` antes de confiar nele: tipos dos campos, cor de cada jogador restrita à paleta oficial (uma allowlist, o que fecha o canal de um valor de cor virar um beacon de rede via CSS custom property), e `round`/`currentIndex` dentro dos limites da partida. Estado inválido ou corrompido é recusado em vez de quebrar a tela de jogo. A leitura na tela inicial também é defensiva (try/catch) para contextos com storage bloqueado.
+
+**Security headers.** `public/_headers` aplica CSP, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy` e `frame-ancestors 'none'` em Netlify/Vercel; para GitHub Pages (sem headers HTTP) o `index.html` traz a mesma CSP via `<meta http-equiv>`. A política é `default-src 'self'`, coerente com um app sem chamadas externas.
+
+**Cadeia de dependências.** O `package-lock.json` é versionado e populado (com hashes de integridade), então builds reprodutíveis devem usar `npm ci`. A toolchain do Vite foi atualizada para a linha 7.x, resolvendo o advisory do esbuild que afetava o servidor de desenvolvimento (`npm audit` limpo). O `.gitignore` cobre todas as variantes de `.env` (exceto `.env.example`).
+
+Não há sinks de XSS (a renderização usa apenas interpolação de texto do Vue), segredos ou requisições de rede no código.
+
+---
+
 ## Comandos disponíveis
 
 | Comando            | Descrição                              |
