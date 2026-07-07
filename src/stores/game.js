@@ -60,10 +60,34 @@ export const useGameStore = defineStore('game', () => {
       const raw = localStorage.getItem(STORAGE_KEY)
       if (!raw) return false
       const saved = JSON.parse(raw)
-      if (!saved?.players?.length) return false
+
+      // GEN-03: valida o shape antes de confiar no estado persistido.
+      // localStorage e same-origin (corrompe-lo exige DevTools/XSS previo), mas
+      // um estado invalido trava a GameView e uma cor fora da paleta viraria um
+      // beacon de rede ao ser usada em CSS custom property. A allowlist fecha isso.
+      const isValidScore = (s) =>
+        s && typeof s === 'object' &&
+        typeof s.final === 'number' && Number.isFinite(s.final)
+
+      const isValidPlayer = (p) =>
+        p && typeof p === 'object' &&
+        typeof p.name === 'string' &&
+        PLAYER_COLORS.includes(p.color) &&
+        p.scores && typeof p.scores === 'object' && !Array.isArray(p.scores) &&
+        Object.values(p.scores).every(isValidScore)
+
+      if (!Array.isArray(saved.players) || saved.players.length === 0 ||
+          saved.players.length > PLAYER_COLORS.length ||
+          !saved.players.every(isValidPlayer)) return false
+      if (!Number.isInteger(saved.round) || saved.round < 1 || saved.round > TOTAL_ROUNDS) return false
+      if (!Number.isInteger(saved.currentIndex) ||
+          saved.currentIndex < 0 || saved.currentIndex >= saved.players.length) return false
+
+      saved.players.forEach((p) => { p.name = p.name.slice(0, 18) })
+
       players.value      = saved.players
-      currentIndex.value = saved.currentIndex ?? 0
-      round.value        = saved.round        ?? 1
+      currentIndex.value = saved.currentIndex
+      round.value        = saved.round
       return true
     } catch { return false }
   }

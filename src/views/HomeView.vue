@@ -42,8 +42,11 @@ import { STORAGE_KEY } from '@/constants/game'
 const router = useRouter()
 const store  = useGameStore()
 
-// Verifica se há uma partida salva sem precisar carregá-la ainda
-const hasSavedGame = ref(!!localStorage.getItem(STORAGE_KEY))
+// Verifica se há uma partida salva sem precisar carregá-la ainda.
+// Leitura defensiva: em contextos com storage bloqueado, localStorage lança.
+const hasSavedGame = ref((() => {
+  try { return !!localStorage.getItem(STORAGE_KEY) } catch { return false }
+})())
 
 function continueGame() {
   if (store.loadFromStorage()) {
