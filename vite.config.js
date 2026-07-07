@@ -7,7 +7,7 @@ export default defineConfig({
 
   resolve: {
     alias: {
-      // '@' aponta para ./src — permite imports como '@/stores/game'
+      // '@' aponta para ./src, permite imports como '@/stores/game'
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },

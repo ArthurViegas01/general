@@ -5,17 +5,17 @@
   "description": "Jogo de dados General para dispositivos móveis — portfolio Arthur Viegas",
   "type": "module",
   "scripts": {
-    "dev":     "vite",
-    "build":   "vite build",
+    "dev": "vite",
+    "build": "vite build",
     "preview": "vite preview"
   },
   "dependencies": {
-    "pinia":      "^2.1.7",
-    "vue":        "^3.4.27",
+    "pinia": "^2.1.7",
+    "vue": "^3.4.27",
     "vue-router": "^4.3.2"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "^5.0.4",
-    "vite":               "^5.2.11"
+    "@vitejs/plugin-vue": "^6.0.7",
+    "vite": "^7.3.6"
   }
 }
