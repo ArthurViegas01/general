@@ -5,3 +5,6 @@ dist/
 **/vite.config.js.timestamp-*.mjs
 *.timestamp-*.mjs
 .vite/
+.env
+.env.*
+!.env.example

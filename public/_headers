@@ -1,0 +1,9 @@
+# GEN-02: security headers (Netlify). O Vite copia public/ para dist/ no build.
+# O app e 100% client-side, sem chamadas de rede em runtime; a CSP abaixo reflete
+# isso. 'unsafe-inline' em style-src cobre os bindings :style do Vue; data: em
+# img-src cobre o favicon em data URI.
+/*
+  Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'self'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
